@@ -1,6 +1,6 @@
 # فروشگاه اینترنتی Next.js Shop
 
-[![مشاهده نسخه آنلاین](https://img.shields.io/badge/مشاهده-نسخه%20آنلاین-0A66C2?style=for-the-badge)](https://nextjs-shop-devs.vercel.app/)
+[![مشاهده نسخه آنلاین](https://img.shields.io/badge/مشاهده-نسخه%20آنلاین-0A66C2?style=for-the-badge)](https://nextjs-shop-mehrandevs.vercel.app/)
 [![مخزن GitHub](https://img.shields.io/badge/GitHub-مخزن%20پروژه-181717?style=for-the-badge&logo=github)](https://github.com/mehrandevs/nextjs-shop)
 
 یک پروژه فروشگاه اینترنتی فول‌استک با **Next.js، React و MongoDB**. این برنامه بخش فروشگاه کاربران، احراز هویت، سبد خرید، ثبت سفارش و پنل مدیریت را در بر می‌گیرد.
@@ -9,7 +9,7 @@
 
 ## نسخه آنلاین
 
-**[مشاهده فروشگاه](https://nextjs-shop-devs.vercel.app/)**
+**[مشاهده فروشگاه](https://nextjs-shop-mehrandevs.vercel.app/)**
 
 ## امکانات
 
@@ -223,7 +223,7 @@ npm run start
 
 - GitHub: [@mehrandevs](https://github.com/mehrandevs)
 - مخزن پروژه: [mehrandevs/nextjs-shop](https://github.com/mehrandevs/nextjs-shop)
-- نسخه آنلاین: [nextjs-shop-devs.vercel.app](https://nextjs-shop-devs.vercel.app/)
+- نسخه آنلاین: [nextjs-shop-mehrandevs.vercel.app](https://nextjs-shop-mehrandevs.vercel.app/)
 
 ---
 
