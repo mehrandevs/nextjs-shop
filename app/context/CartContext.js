@@ -54,17 +54,37 @@ export function CartProvider({ children }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ productId, quantity }),
       });
+      const errorData = await res.json();
+
       if (!res.ok) {
-        const errorData = await res.json();
-        setError(
-          "مشکلی در اضافه کردن به سبد خرید پیش امده است " || errorData.message,
-        );
-        return;
+        const message =
+          errorData.error || "مشکلی در اضافه کردن محصول پیش آمده است";
+
+        setError(message);
+
+        return {
+          success: false,
+          error: message,
+        };
       }
+
       await updateCart();
+
       toast.success("محصول به سبد خرید اضافه شد");
+
+      return {
+        success: true,
+      };
+
     } catch (error) {
-      setError("مشکلی در اضافه کردن به سبد خرید پیش امده است ");
+      const message = "مشکلی در ارتباط با سرور پیش آمده است";
+
+      setError(message);
+
+      return {
+        success: false,
+        error: message,
+      };
     } finally {
       setUpdatingItem(null);
     }

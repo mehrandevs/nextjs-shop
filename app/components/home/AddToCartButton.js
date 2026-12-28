@@ -4,28 +4,31 @@ import React, { useState } from "react";
 import { Button } from "react-bootstrap";
 
 const AddToCartButton = ({ productId }) => {
-  const { addToCart, error } = useCart();
+  const { addToCart } = useCart();
+
   const [loading, setLoading] = useState(false);
   const [localError, setLocalError] = useState(null);
-  console.log(error);
 
   const handleAddToCart = async () => {
     setLoading(true);
     setLocalError(null);
 
-    await addToCart(productId, 1);
+    try {
+      const result = await addToCart(productId, 1);
 
-    if (error) {
-      setLocalError(error);
+      if (!result.success) {
+        setLocalError(result.error);
+      }
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
   return (
     <section className="">
       <Button variant="danger" onClick={handleAddToCart} disabled={loading}>
         {loading ? "در حال افزودن...." : "افزودن به سبد خرید "}
       </Button>
-      {error && <p>{localError}</p>}
+      {localError && <p className="text-danger mt-2">{localError}</p>}
     </section>
   );
 };

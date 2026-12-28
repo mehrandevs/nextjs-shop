@@ -56,7 +56,15 @@ export async function POST(req) {
         { error: "محصول مورد نظر یافت نشد " },
         { status: 404 },
       );
+    } 
+    if(product.stock <= 0)
+    {
+       return NextResponse.json(
+        { error: "محصول موجود نمی باشد" },
+        { status: 400 },
+       )
     }
+    
 
     let cart = await Cart.findOne({ user: session.user.id });
 
